@@ -127,7 +127,7 @@ Preços oficiais de 30/12/2026, em US$ por milhão de tokens. Haiku 5.5: entrada
 | Avaliação contínua (amostra semanal julgada pelo Sonnet) | ~200 conversas × US$ 0,01 × 5,50 | **11** |
 | **Total** | | **~R$ 120** |
 
-Errando por 3 vezes, ficam R$ 360. Com o Sonnet, só a Bia custaria ~R$ 1.060. O `evals/rodar.py` mede o custo real por turno e refaz a projeção, substituindo esta estimativa.
+Errando por 3 vezes, ficam R$ 360. Com o Sonnet, só a Bia custaria ~R$ 1.060. O `evals/rodar.py` mede o custo real por turno e refaz a projeção. No primeiro cenário rodado com o Claude real, o custo medido foi **US$ 0,00044 por turno**, contra US$ 0,00046 estimados.
 
 ## 7. O que eu assumi por falta de informação
 
