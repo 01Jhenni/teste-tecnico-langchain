@@ -17,9 +17,10 @@ Quase toda a escrita: código da fatia, testes, roteiro de avaliações, primeir
 | Nos dois casos acima, o defeito ficaria **invisível**: a rede de segurança funcionava e escondia o problema. | Isso virou uma decisão de arquitetura: a taxa de texto fixo é a métrica de alarme. |
 | Campo da auditoria chamado `tipo` colidindo com o argumento `tipo` da função: o primeiro turno quebrava. | O primeiro teste de fumaça. |
 | Asserção de teste que não testava nada (iterava caracteres de uma string). | Leitura dos próprios testes depois que todos passaram de primeira, o que pediu desconfiança. |
-| Testes verdes não garantem que protegem algo. | Teste de mutação: 7 defeitos inseridos de propósito, 7 pegos. |
+| Testes verdes não garantem que protegem algo. | Teste de mutação: 14 defeitos inseridos de propósito, 14 pegos. |
 | Primeira versão da arquitetura com 5 páginas (limite: 4). | Gerando o PDF de verdade em vez de contar palavras. |
 | Falsos positivos nas travas ("não sou uma pessoa" lido como negar ser IA). | Lista de frases boas que não podem ser bloqueadas, rodada contra as travas. |
+| As travas só tinham sido testadas com as frases do material: 10 de 15 paráfrases proibidas passavam ("qual a sua senha do gov.br?", "o Fábio é do nosso time sim"). | Teste adversarial pedido na revisão final. Ao corrigir, a IA bloqueou o próprio texto fixo ("quem consulta é a nossa equipe"); o teste que garante que o texto fixo sempre passa pegou o erro. |
 
 ## O que a IA não conseguiu fazer
 

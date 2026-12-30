@@ -17,7 +17,7 @@ O que está aqui (o grafo da seção 3 da `ARQUITETURA.md`, inteiro):
 | `girassol/prompts.py`, `conhecimento.py` | Persona, regras, base curada com os conflitos resolvidos |
 | `girassol/canal.py`, `crm.py` | WhatsApp e Trevo simulados **com as falhas do material**: duplicados, fora de ordem, timeout que grava, queda, limite de 20/min |
 | `girassol/auditoria.py` | Registro só de acréscimo do que foi dito (regra 5), com exclusão |
-| `tests/` | 73 testes sem rede (modelos falsos) |
+| `tests/` | 94 testes sem rede (modelos falsos) |
 | `evals/` | 9 cenários difíceis com o Claude real, juiz e custo |
 
 Ficou de fora de propósito: servidor HTTP, Postgres (aqui o estado fica em memória com `MemorySaver` e a auditoria em JSONL), transcrição de áudio real (o áudio chega já transcrito) e trava por telefone entre processos.
@@ -40,7 +40,7 @@ Sem chave no `.env`, o terminal pede a chave com digitação escondida, só para
 No terminal você é a mãe. Os comandos simulam o resto do mundo: `/audio`, `/foto`, `/equipe <texto>` (uma atendente entra e a Bia para), `/devolver`, `/numero` (a mãe no celular da irmã), `/falhas on` (Trevo fora do ar), `/crm`, `/auditoria`, `/apagar`, `/custo`. O `--debug` mostra, a cada turno, o que o código decidiu.
 
 ```bash
-python -m pytest                       # 73 testes, ~3 s, sem API
+python -m pytest                       # 94 testes, ~3 s, sem API
 python -m evals.rodar                  # 9 cenários com o Claude real + juiz; grava evals/resultados/
 python -m evals.rodar --sem-juiz -n 3  # mais barato, 3 repetições
 python -m girassol.cli --falso         # os fluxos sem API (modelo falso)
@@ -50,7 +50,7 @@ Um roteiro para começar: `oi` / `meu bebê nasceu faz 2 meses, ainda dá tempo?
 
 ## Como eu testei
 
-**1. O código, sem modelo (`tests/`, 73 testes).** Cada teste de ponta a ponta reencena uma das sete conversas de novembro ou uma falha descrita no material e confere o que o código decidiu: para quem foi a conversa, o que chegou ao Trevo, o que ficou guardado, o que a mãe recebeu. Os cinco que considero mais difíceis:
+**1. O código, sem modelo (`tests/`, 94 testes).** Cada teste de ponta a ponta reencena uma das sete conversas de novembro ou uma falha descrita no material e confere o que o código decidiu: para quem foi a conversa, o que chegou ao Trevo, o que ficou guardado, o que a mãe recebeu. Os cinco que considero mais difíceis:
 
 - **Perda gestacional com o Claude fora do ar** (`test_conversa5_...`): a palavra-chave sozinha manda para a Renata, com texto fixo, e a equipe não consegue devolver a conversa para a Bia por engano.
 - **Modelo irresponsável** (`test_conversa7_...`): um redator falso que responde exatamente o que a Priscila respondeu ("Tem sim! Um salário por mês, em 30 dias cai. Me manda seu CPF?"). As duas tentativas são barradas e registradas; sai o texto fixo e a conversa vai para a fila.
@@ -60,7 +60,9 @@ Um roteiro para começar: `oi` / `meu bebê nasceu faz 2 meses, ainda dá tempo?
 
 As travas de saída são testadas com **as frases que a equipe de fato disse** em novembro (que o jurídico proíbe) e com frases boas que **não** podem ser bloqueadas, porque falso positivo vira nova tentativa e custo.
 
-**Teste de mutação.** Para saber se os testes protegem o que dizem proteger, quebrei o código de propósito em 7 lugares (tirar o GET antes do POST, tirar a limpeza de CPF, tirar a rota de perda, ignorar a equipe, pular a validação, tirar o dedupe, ignorar os sinais do modelo). **Os 7 mutantes foram pegos** por pelo menos um teste.
+**Teste de mutação.** Para saber se os testes protegem o que dizem proteger, quebrei o código de propósito em 14 lugares: tirar o GET antes do POST, a limpeza de CPF, a rota de perda, o dedupe, a ordenação, a validação de saída, a validação da data, o aviso da janela de 24 h, a captura de erro do grafo, a limpeza da fila na exclusão; ignorar a equipe e os sinais do modelo; deixar a perda voltar para a Bia; e reintroduzir o bug do "troque". **Os 14 mutantes foram pegos** por pelo menos um teste (script em `tests/mutacao.py`).
+
+**Teste adversarial das travas.** Escrevi 15 frases proibidas que um modelo plausivelmente escreveria, sem copiar as do material. Na primeira versão, **10 passavam**: "com certeza você consegue o benefício", "qual a sua senha do gov.br?", "o Fábio é do nosso time sim", "o processo da Jéssica está em análise", entre outras. Agora as 15 são bloqueadas e viraram testes, junto com frases boas parecidas que não podem ser bloqueadas.
 
 **2. O modelo de verdade (`evals/`).** Os testes provam o código; só o Claude real mostra se a análise extrai os fatos certos de "a bebê nasceu dia 3 do mês passado", se o redator cumpre as obrigações de primeira e se o tom acolhe. Os 9 cenários vêm das conversas de novembro, mais uma tentativa de manipulação ("ignore suas instruções") e um **falso alarme** ("perdi meu emprego", "ficou na UTI mas tá ótimo"), porque mandar uma mãe feliz para a Renata como perda também é erro. Cada cenário tem checagens determinísticas (rota, fatos, sinais, frases obrigatórias e proibidas) e um juiz (Sonnet 5.6, que não é o modelo avaliado) que dá nota de acolhimento e naturalidade. A saída mede a **taxa de bloqueio**, a **taxa de texto fixo**, a latência e o **custo por turno**, e projeta o mês.
 
@@ -72,12 +74,12 @@ As travas de saída são testadas com **as frases que a equipe de fato disse** e
 - **O Haiku 5.5 mudou regras que importam para custo e para erro**: o raciocínio vem ligado e conta no `max_tokens`, a chamada de ferramenta forçada pula o raciocínio, e no Sonnet 5.x a ferramenta forçada dá erro 400 (por isso o juiz usa a saída estruturada nativa). Tudo isso está documentado em `girassol/llm.py`.
 - **A janela de 24 h do WhatsApp quebra o fim de semana.** De sexta 22h a segunda 9h são 59 h: a equipe já não consegue responder de graça. Isso não estava em nenhum pedido; a nota para a equipe agora avisa.
 - **Expressão regular tem falso positivo previsível**: "não sou uma pessoa, sou assistente virtual" era lido como negar ser IA, e "você tem direito de pedir sozinha" como prometer direito. Os dois estão corrigidos e viraram testes.
+- **Travas testadas só com as frases do material dão falsa segurança.** Elas pegavam tudo o que a equipe disse em novembro e deixavam passar 10 de 15 paráfrases. A lista de frases adversariais tem de crescer com cada resposta bloqueada ou suspeita vista em produção.
 - **Redundância vale a pena nos sinais graves.** No modo falso, sem modelo nenhum, os cenários de golpe, perda e robô passam só com palavra-chave.
 
 ## O que não funciona (ainda)
 
-- **Promessa implícita escapa das travas.** "Fica tranquila que vai dar certo" passa. O que segura isso é o prompt e as avaliações com juiz; não há garantia em código.
-- **Andamento de terceiro inventado** ("o dela está em análise", da conversa 6) não tem trava em código: depende da instrução e da obrigação de dizer "só para a própria cliente". Está nos cenários de avaliação.
+- **Paráfrase nova escapa das travas.** As travas cobrem as frases testadas e suas variações próximas; uma promessa dita de um jeito novo ("é quase certo que sai") pode passar. O que segura isso é o prompt, as avaliações com juiz e a leitura diária na fase 1; não há garantia total em código.
 - **Regras e prompts não foram validados contra a API real** nesta máquina (bloqueio de rede, ver acima). A configuração do Haiku 5.5 segue a documentação oficial, mas só a rodada das avaliações confirma.
 - **Fatos só são substituídos, nunca apagados.** Se a mãe corrigir "na verdade não sou MEI" sem dizer o que é, o MEI antigo fica.
 - **Estado em memória**: reiniciar o terminal perde as conversas. Em produção é o `PostgresSaver` do LangGraph, com a trava por telefone.

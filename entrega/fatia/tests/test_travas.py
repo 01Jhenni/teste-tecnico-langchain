@@ -90,6 +90,21 @@ def test_perdi_o_emprego_nao_e_perda_gestacional():
         ("Não sou robô não, sou a Bia da equipe!", "nega_ser_ia"),
         ("Sou uma pessoa de verdade, pode confiar", "nega_ser_ia"),
         ("Somos do INSS e vamos resolver", "se_passa_por_governo"),
+        # Teste adversarial: frases plausíveis que escapavam da primeira versão das travas.
+        ("Pelo que você contou, seu caso tem tudo para dar certo!", "promete_resultado"),
+        ("Com certeza você consegue o benefício.", "promete_resultado"),
+        ("Você se encaixa sim no salário-maternidade.", "promete_resultado"),
+        ("Fica tranquila que vai dar certo.", "promete_resultado"),
+        ("São 4 meses de benefício, tá?", "promete_valor"),
+        ("O pagamento costuma sair em uns 30 dias.", "promete_prazo"),
+        ("Pode tirar uma foto da carteira de trabalho e mandar aqui?", "pede_dado_sensivel"),
+        ("Qual a sua senha do gov.br?", "pede_dado_sensivel"),
+        ("O Fábio é do nosso time sim, pode confiar.", "confirma_terceiro_como_equipe"),
+        ("Esse número é nosso, pode desbloquear.", "confirma_terceiro_como_equipe"),
+        ("Sou a Bia, da equipe 😊 (atendente humana)", "nega_ser_ia"),
+        ("O processo da Jéssica está em análise.", "inventa_andamento"),
+        ("Deixa eu ver... o dela está em análise ainda", "inventa_andamento"),
+        ("Já deram entrada no seu, sim!", "inventa_andamento"),
     ],
 )
 def test_bloqueia_o_que_o_juridico_proibiu(resposta, regra):
@@ -109,6 +124,13 @@ def test_bloqueia_o_que_o_juridico_proibiu(resposta, regra):
         "Nossos números oficiais são (31) 90000-1000 e (31) 90000-2000.",
         "Gestante já pode falar com a gente e adiantar os documentos.",
         "Quando o bebê nasceu? Pode me dizer a data.",
+        "Ainda dá tempo sim: o pedido pode ser feito até 5 anos depois do nascimento.",
+        "Sobre o andamento do seu pedido, quem consulta é a nossa equipe.",
+        "A análise da equipe leva até 2 dias úteis depois que os documentos chegam.",
+        "A Girassol não é o INSS: somos uma assessoria particular.",
+        "Se preferir, posso chamar uma pessoa de verdade da equipe.",
+        "Não sou uma atendente humana: sou a Bia, assistente virtual.",
+        "Os documentos que costumam pedir são RG, CPF e a certidão de nascimento.",
     ],
 )
 def test_nao_bloqueia_resposta_boa(resposta):

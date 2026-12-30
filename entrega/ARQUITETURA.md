@@ -101,7 +101,7 @@ A base vai **inteira no prompt**, curada e com os conflitos resolvidos (seção 
 |---|---|---|
 | Um agente, grafo com etapas fixas | Cinco agentes conversando | Mais custo e mais lugares para errar, difícil de auditar; cobrança e documentos ainda não têm dados. |
 | Modelo lê e escreve; código decide | Agente com ferramentas que decide sozinho quando passar adiante | Regra do jurídico não pode depender de o modelo lembrar dela. |
-| Travas em código + nova tentativa | Um segundo modelo revisando cada resposta | Determinístico, grátis e testável. Preço: falsos positivos (viram nova tentativa) e frases que escapam, como "fica tranquila que vai dar certo"; prompt e avaliações cobrem. |
+| Travas em código + nova tentativa | Um segundo modelo revisando cada resposta | Determinístico, grátis e testável. Preço: falsos positivos (viram nova tentativa) e paráfrases novas que escapam; prompt, avaliações e leitura diária cobrem. |
 | Claude Haiku 5.5 nas duas chamadas | Sonnet 5.6 | 20 vezes mais caro, estoura os R$ 600 (seção 6). Trocar é uma variável de ambiente. |
 | Base curada dentro do prompt | Busca com embeddings | A base tem ~2 mil caracteres, a chave não tem embeddings, e 20% x 25% pede uma pessoa decidindo. |
 | Outbox para o CRM | Chamar o Trevo durante a conversa | O Trevo cai toda semana; a mãe não pode esperar por ele. |
