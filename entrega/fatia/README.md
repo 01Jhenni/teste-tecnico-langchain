@@ -24,7 +24,9 @@ Ficou de fora de propósito: servidor HTTP, Postgres (aqui o estado fica em mem�
 
 ## Como rodar
 
-Python 3.11 ou mais novo. A partir da raiz do repositório:
+Python 3.11 ou mais novo. Com 3.10 ou anterior (o macOS costuma vir com 3.9), o `pip` diz que não encontra `langchain-anthropic==1.9.3`: a série 1.8+ exige 3.11. Se for o caso, o jeito mais curto é o [uv](https://docs.astral.sh/uv/): `uv venv -p 3.12 .venv && uv pip install -r requirements.txt`.
+
+A partir da raiz do repositório:
 
 ```bash
 cd entrega/fatia
