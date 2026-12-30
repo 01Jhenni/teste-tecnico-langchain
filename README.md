@@ -74,7 +74,7 @@ O fork e o pull request são **públicos**. Se quiser guardar o trabalho para vo
 
 ## Regras do jogo
 
-- **Tempo:** até 8 horas de trabalho. O prazo de entrega está na mensagem que você recebeu. Se o tempo acabar, pare e escreva o que faria a seguir. Cortar escopo bem conta a favor. Esperar nossas respostas não entra nas 8 horas.
+- **Prazo:** a data de entrega está na mensagem que você recebeu. Se não der tempo de fazer tudo, escreva o que faria a seguir. Cortar escopo bem conta a favor.
 - **Perguntas:** você pode mandar **uma rodada de perguntas** para a Renata, quantas quiser na mesma mensagem, respondendo ao contato que te enviou o teste. Respondemos em até 1 dia útil. Para o que ficar sem resposta, assuma algo e registre.
 - **Chave da Anthropic:** você recebe em separado. Ela é só para este teste, tem limite de US$ 20 e vale até a conversa ao vivo. Ela só dá acesso aos modelos Claude, e a Anthropic não oferece modelo de embeddings. Nunca envie a chave para o GitHub. Se ela vazar, avise na hora e trocamos.
 - **Seu trabalho é seu:** não vamos usar o que você entregar em produção.
@@ -94,6 +94,6 @@ A fatia precisa rodar e combinar com a arquitetura. Ela serve de prova para os i
 
 ## Depois da entrega
 
-Fazemos uma conversa de 75 minutos por vídeo. Você mostra a fatia, explica suas decisões e resolvemos juntos um problema novo em cima da sua arquitetura, com a sua IA aberta na tela. Não precisa preparar slides.
+Fazemos uma conversa de 60 minutos por vídeo. Você mostra a fatia, explica suas decisões e resolvemos juntos um problema novo em cima da sua arquitetura, com a sua IA aberta na tela. Não precisa preparar slides.
 
 Bom trabalho!

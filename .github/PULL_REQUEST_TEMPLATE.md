@@ -14,6 +14,6 @@
 - [ ] A chave da Anthropic não aparece em nenhum arquivo nem em nenhum commit
 - [ ] Não há dados pessoais na sessão com a IA
 
-## Horas usadas e o que ficou de fora
+## O que ficou de fora
 
 <!-- Seja honesta(o). Isso não tira pontos. -->
