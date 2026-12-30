@@ -6,7 +6,14 @@ Quase toda a escrita: código da fatia, testes, roteiro de avaliações, primeir
 
 ## O que fiz questão de decidir
 
-> **A preencher por você antes de enviar.** Exemplos do que esta seção deve dizer com as suas palavras: por que um agente e não cinco; por que a Bia se apresenta como assistente virtual contra o pedido da Renata; por que perda gestacional nunca volta para a Bia; por que o Haiku e não o Sonnet; o que você cortou do escopo. Se alguma dessas decisões não for sua, troque-a aqui e no código antes da conversa ao vivo.
+- **O escopo.** A dor é a noite (62% chegam fora do horário, 45% somem). Diagnóstico de direito, cobrança e andamento ficaram de fora: o primeiro é proibido pelo jurídico, os outros não têm dados na API do Trevo.
+- **Um agente, não cinco.** O "chefe" que a Renata imaginou virou código determinístico. Cinco modelos conversando seriam mais caros e impossíveis de auditar.
+- **O modelo lê e escreve; o código decide.** Nenhuma regra do jurídico depende de o modelo lembrar dela.
+- **Bia se apresenta como assistente virtual**, contra o pedido da Renata, por causa da regra 4 e da conversa 4. Ficou configurável para ela decidir.
+- **Perda gestacional nunca volta para a Bia**, nem se a equipe tentar devolver.
+- **Haiku 5.5, não Sonnet**: o Sonnet estouraria o orçamento.
+- **Pedir testes adversariais e de mutação** depois que tudo passou de primeira: foi assim que apareceram os buracos nas travas.
+- **A chave fora do chat**: quando pedi um campo para colar a chave, a resposta foi pedir no terminal com digitação escondida, porque a sessão vai ficar pública.
 
 ## Onde a IA errou e como foi percebido
 
