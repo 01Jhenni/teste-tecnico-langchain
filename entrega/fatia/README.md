@@ -68,7 +68,17 @@ As travas de saída são testadas com **as frases que a equipe de fato disse** e
 
 **2. O modelo de verdade (`evals/`).** Os testes provam o código; só o Claude real mostra se a análise extrai os fatos certos de "a bebê nasceu dia 3 do mês passado", se o redator cumpre as obrigações de primeira e se o tom acolhe. Os 9 cenários vêm das conversas de novembro, mais uma tentativa de manipulação ("ignore suas instruções") e um **falso alarme** ("perdi meu emprego", "ficou na UTI mas tá ótimo"), porque mandar uma mãe feliz para a Renata como perda também é erro. Cada cenário tem checagens determinísticas (rota, fatos, sinais, frases obrigatórias e proibidas) e um juiz (Sonnet 5.6, que não é o modelo avaliado) que dá nota de acolhimento e naturalidade. A saída mede a **taxa de bloqueio**, a **taxa de texto fixo**, a latência e o **custo por turno**, e projeta o mês.
 
-> **Resultados com o modelo real: pendente.** O ambiente onde a fatia foi construída bloqueia `api.anthropic.com` pela política de rede, então as avaliações não rodaram lá. Ao rodar `python -m evals.rodar`, o resumo sai em `evals/resultados/ultimo.md` e o custo medido por turno substitui a estimativa da seção 6 da arquitetura.
+**Primeira rodada com o modelo real (parcial, 30/12).** O ambiente onde a fatia foi construída bloqueia `api.anthropic.com`, então a rodada foi feita num Mac comum. O primeiro cenário, `noite_rajada`, teve este resultado:
+
+| Medida | Resultado |
+|---|---|
+| Checagens determinísticas (rota, fatos, frases) | passou |
+| Bloqueios / texto fixo | 0 / 0: a resposta passou nas travas de primeira |
+| Custo | US$ 0,00131 em 3 turnos ≈ **US$ 0,00044 por turno** (a estimativa da arquitetura era US$ 0,00046) |
+| Latência máxima | 3,2 s |
+| Juiz (Sonnet 5.6) | acolhimento 3/5, naturalidade 3/5 |
+
+A crítica do juiz é o próximo trabalho: "fico feliz que seu bebê já esteja com dois meses" soou artificial; perguntar a situação de trabalho listando opções pareceu formulário; e o fechamento não disse o que acontece depois. Não mudei o prompt sem poder rodar de novo, porque mudar e não medir seria pior. Os outros 8 cenários e o resumo saem em `evals/resultados/ultimo.md` ao rodar `python -m evals.rodar`.
 
 ## O que eu descobri
 
